@@ -1,0 +1,148 @@
+{
+  "accessed_on": "2026-11-30",
+  "license_summary": "Unsplash License allows free commercial and non-commercial use. Do not sell unaltered images or compile a competing image service. Credits are retained voluntarily.",
+  "items": [
+    {
+      "input": "wedding-photobooth-thibault.jpg",
+      "asset": "photobooth-thibault-copleux.webp",
+      "creator": "Thibault Copleux",
+      "source_url": "https://unsplash.com/photos/camera-on-tripod-beside-bicycle-If--8LCaLPs",
+      "image_url": "https://images.unsplash.com/photo-1556570836-1b2c15b33119?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&dl=thibault-copleux-If--8LCaLPs-unsplash.jpg",
+      "source_ref": "turn815506152view1",
+      "description": "Wooden wedding photobooth on a bicycle cart, beside an orange hat.",
+      "published": "2019-04-29",
+      "capture_evidence": "Source identifies SONY ILCE-7SM2 and real photobooth in Annecy, France.",
+      "original_dimensions": [
+        3000,
+        2004
+      ],
+      "original_sha256": "ded5a1996e9b2157078dd63e2d9c5a36ede870e6c04f4c3f6d0037d63e9360c6",
+      "web_dimensions": [
+        1796,
+        1200
+      ],
+      "web_size_bytes": 99478,
+      "license_url": "https://unsplash.com/license",
+      "license_ref": "turn815506152view2",
+      "usage_note": "Illustrative stock photography; not EchoShot portfolio work, customer records, or endorsements.",
+      "processing": "Proportional resize and WebP compression only; no generative editing.",
+      "inline_asset": "inline-photobooth-thibault-copleux.webp",
+      "inline_size_bytes": 40718,
+      "local_path": "htdocs/assets/images/photobooth-thibault-copleux.webp",
+      "preview_path": "design-preview/assets/images/photobooth-thibault-copleux.webp",
+      "web_sha256": "3973312f353c934cb56d3f3470cf8ccdf5bb16c067f934bc570994b6d63ec169"
+    },
+    {
+      "input": "wedding-dance-daniel-hobiera.jpg",
+      "asset": "celebration-daniel-hobiera.webp",
+      "creator": "Daniel Hobiera",
+      "source_url": "https://unsplash.com/photos/bride-and-groom-celebrating-with-friends-at-wedding-x7tmep-Yd5w",
+      "image_url": "https://images.unsplash.com/photo-1762319981432-609103ab4a75?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "source_ref": "turn187702269view2",
+      "description": "Bride and groom dancing with friends in a candid, deliberately soft film photograph.",
+      "published": "2025-11-05",
+      "capture_evidence": "Source featured categories Photos, People, Film and film photography / shot on film tags.",
+      "original_dimensions": [
+        3000,
+        1989
+      ],
+      "original_sha256": "858f57261e4f676d79bb7a72e81bd58e38a904aac5fb09a47eb6db138629c380",
+      "web_dimensions": [
+        1800,
+        1193
+      ],
+      "web_size_bytes": 76388,
+      "license_url": "https://unsplash.com/license",
+      "license_ref": "turn815506152view2",
+      "usage_note": "Illustrative stock photography; not EchoShot portfolio work, customer records, or endorsements.",
+      "processing": "Proportional resize and WebP compression only; no generative editing.",
+      "inline_asset": "inline-celebration-daniel-hobiera.webp",
+      "inline_size_bytes": 28664,
+      "local_path": "htdocs/assets/images/celebration-daniel-hobiera.webp",
+      "preview_path": "design-preview/assets/images/celebration-daniel-hobiera.webp",
+      "web_sha256": "179f18c644465247e20de782dd4a338f26d8be2ba7a46917456d04a92e5174a2"
+    },
+    {
+      "input": "instant-print-createasea.jpg",
+      "asset": "instant-print-createasea.webp",
+      "creator": "Createasea",
+      "source_url": "https://unsplash.com/photos/a-polaroid-shows-two-smiling-people-together-2fp4OMFUHBk",
+      "image_url": "https://images.unsplash.com/photo-1745192902605-bacc67000f57?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "source_ref": "turn885642100view1",
+      "description": "Hand holding an instant print of two smiling people on a pale tabletop.",
+      "published": "2025-04-21",
+      "capture_evidence": "Source identifies SONY ILCE-6500.",
+      "original_dimensions": [
+        3000,
+        1688
+      ],
+      "original_sha256": "d8214dd6491708e3010eb12b0bb992402f98188bcf1e00f0f37fe9097b30c53f",
+      "web_dimensions": [
+        1800,
+        1013
+      ],
+      "web_size_bytes": 78496,
+      "license_url": "https://unsplash.com/license",
+      "license_ref": "turn815506152view2",
+      "usage_note": "Illustrative stock photography; not EchoShot portfolio work, customer records, or endorsements.",
+      "processing": "Proportional resize and WebP compression only; no generative editing.",
+      "inline_asset": "inline-instant-print-createasea.webp",
+      "inline_size_bytes": 25022,
+      "local_path": "htdocs/assets/images/instant-print-createasea.webp",
+      "preview_path": "design-preview/assets/images/instant-print-createasea.webp",
+      "web_sha256": "34b50edb88b8f3348bdaee76abee8e589a29e2492510c36f62a269d2319e258c"
+    },
+    {
+      "input": "fang.jpg",
+      "asset": "photobooth-event-yanhao-fang.webp",
+      "creator": "Yanhao Fang",
+      "source_url": "https://unsplash.com/photos/people-using-photo-booth-with-light-U4HNjurmbE0",
+      "image_url": "https://images.unsplash.com/photo-1790499437397-f18d76a22025?fm=jpg&q=88&w=2000",
+      "description": "Guests using a ring-lit booth during a retail event in Shanghai.",
+      "published": "2026-09-27",
+      "capture_evidence": "Unsplash identifies a FUJIFILM X-S20 and describes the retail event.",
+      "original_dimensions": [
+        2000,
+        1333
+      ],
+      "original_sha256": "3ccefd942c65a172878d2dfddc2d8b59372890ba148c76387e34f690c8a82e14",
+      "web_dimensions": [
+        1560,
+        1040
+      ],
+      "web_size_bytes": 75606,
+      "license_url": "https://unsplash.com/license",
+      "usage_note": "Illustrative stock photography. No EchoShot client work or endorsement is claimed.",
+      "processing": "proportional resize and WebP compression.",
+      "local_path": "htdocs/assets/images/photobooth-event-yanhao-fang.webp",
+      "preview_path": "design-preview/assets/images/photobooth-event-yanhao-fang.webp",
+      "web_sha256": "b9563bb3b1730be3600c743005157b2d34c4d81de49028e28cd9bd3ccf3e2575"
+    },
+    {
+      "input": "wen.jpg",
+      "asset": "photobooth-strips-crystal-wen.webp",
+      "creator": "Crystal Wen",
+      "source_url": "https://unsplash.com/photos/hand-holding-three-black-and-white-photo-booth-strips-3L5XQoJ8xG4",
+      "image_url": "https://images.unsplash.com/photo-1784146042602-7bef7460aba2?fm=jpg&q=88&w=1800",
+      "description": "A hand holding three black-and-white photo strips.",
+      "published": "2026-07-15",
+      "capture_evidence": "Unsplash identifies a Google Pixel 9 Pro and describes the printed photo strips.",
+      "original_dimensions": [
+        1800,
+        2391
+      ],
+      "original_sha256": "e12eb90e7f433d6db2c742e561c7e38c2fabdf1cba3d3628f5563dbdcb7be38a",
+      "web_dimensions": [
+        1360,
+        1020
+      ],
+      "web_size_bytes": 102690,
+      "license_url": "https://unsplash.com/license",
+      "usage_note": "Illustrative stock photography. No EchoShot client work or endorsement is claimed.",
+      "processing": "Crop, proportional resize and WebP compression.",
+      "local_path": "htdocs/assets/images/photobooth-strips-crystal-wen.webp",
+      "preview_path": "design-preview/assets/images/photobooth-strips-crystal-wen.webp",
+      "web_sha256": "57137276b3eec7dc53e82f1bc8f2e2f95d9cbb94a1ddaab5950581c436aad0e8"
+    }
+  ]
+}

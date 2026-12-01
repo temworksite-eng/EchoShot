@@ -1,0 +1,24 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+# The hosted site uses HTTPS. Keep the same source usable in XAMPP.
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Redirect old page bookmarks. Keep legacy POSTs and registered OAuth callbacks working.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} "\s((?:/[A-Za-z0-9._~-]+)*/)index\.php[?\s]"
+RewriteRule ^index\.php$ %1 [R=302,L]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} "\s((?:/[A-Za-z0-9._~-]+)*/)[A-Za-z-]+\.php[?\s]"
+RewriteRule ^(login|customer|dashboard|settings|notifications(?:-open|-feed)?|booking-api|site-photo)\.php$ %1$1 [R=302,L]
+
+RewriteRule ^(login|customer|dashboard|settings|notifications(?:-open|-feed)?|signout|auth-action|availability-action|booking-action|booking-api|oauth-start|push-subscription|role-action|site-photo)$ $1.php [L]
+
+<FilesMatch "(?i)\.(md|markdown|sql|zip|bak)$">
+  Require all denied
+</FilesMatch>

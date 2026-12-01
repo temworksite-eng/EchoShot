@@ -1,0 +1,71 @@
+/* Review tools only. The application stylesheet is copied unchanged. */
+.preview-banner {
+  padding: 10px 20px;
+  background: #101a2e;
+  color: #fff;
+  font: 14px/1.6 system-ui, sans-serif;
+  text-align: center;
+}
+.preview-banner strong { font-weight: 750; }
+.preview-banner nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 3px;
+}
+.preview-banner a { color: #e4ecd9; text-decoration: underline; text-underline-offset: 3px; }
+.preview-banner a:hover { color: #fff; }
+.preview-feedback {
+  grid-column: 1 / -1;
+  flex: 1 1 100%;
+  padding: 12px 16px;
+  background: #fff5e4;
+  color: #5d3f0d;
+  border: 1px solid #e8d5b3;
+  border-radius: 10px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.preview-example-note {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid #c9d8bf;
+  border-radius: 12px;
+  background: #faf1e8;
+  color: #434b5a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.account-card > .preview-example-note { margin-top: 20px; }
+.preview-review-page { min-width: 0; background: #faf7f2; }
+.review-page { width: min(100% - 48px, 1120px); margin: 0 auto; padding: 52px 0 64px; }
+.review-heading { max-width: 840px; margin-bottom: 48px; }
+.review-heading h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; letter-spacing: -.035em; margin: 12px 0 20px; }
+.review-heading > p:not(.kicker) { max-width: 780px; color: #566072; line-height: 1.8; }
+.review-heading .actions { margin-top: 24px; }
+.review-section { margin: 0 0 36px; }
+.review-section > h2 { font-size: 25px; line-height: 1.3; margin: 0 0 18px; }
+.review-frame-row { display: flex; align-items: flex-start; gap: 24px; max-width: 100%; overflow-x: auto; padding: 2px 2px 24px; }
+.review-frame-card { flex: 0 0 auto; overflow: hidden; border: 1px solid #d5dce8; border-radius: 14px; box-shadow: 0 10px 28px rgb(20 33 61 / 7%); background: #fff; }
+.review-frame-heading { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #f6e9dd; border-bottom: 1px solid #d5dce8; }
+.review-frame-heading h3 { font: 700 16px/1.5 Montserrat, sans-serif; margin: 0; }
+.review-frame-heading a { font-size: 14px; font-weight: 600; color: #192338; text-decoration: underline; text-underline-offset: 3px; }
+.review-frame-card iframe { display: block; box-sizing: content-box; max-width: none; border: 0; background: #fff; }
+@media (max-width: 560px) {
+  .preview-banner { padding: 10px 14px; text-align: left; }
+  .preview-banner nav { justify-content: flex-start; gap: 3px 14px; margin-top: 5px; }
+  .review-page { width: calc(100% - 28px); padding-top: 32px; }
+  .review-heading .actions { align-items: stretch; }
+  .review-frame-row { gap: 16px; }
+  .preview-example-note { padding: 12px 14px; }
+}
+
+/* Keep the review-only banner clear of the application’s floating header. */
+.preview-banner{position:relative;z-index:45}
+body:has(.preview-banner)>.site-header,body:has(.preview-banner)>.portal-header{position:sticky;top:12px;margin-top:12px;margin-bottom:-76px}
+body:has(.preview-banner) .hero-grid{padding-top:120px}
+body:has(.preview-banner) .portal-shell{margin-top:112px}
+body.auth-page:has(.preview-banner) .account-layout{padding-top:118px}
+@media(max-width:800px){body.auth-page:has(.preview-banner) .account-layout{padding-top:104px}}

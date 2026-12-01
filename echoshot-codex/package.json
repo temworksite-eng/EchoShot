@@ -1,0 +1,9 @@
+{
+  "name": "echoshot-codex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:frontend": "node --test tests/frontend.test.mjs",
+    "check:js": "node --check htdocs/assets/app.js && node --check htdocs/assets/booking.js && node --check htdocs/assets/site.js && node --check htdocs/assets/booking-request.js && node --check htdocs/assets/booking-editor.js && node --check htdocs/assets/notifications.js && node --check htdocs/notification-worker.js"
+  }
+}

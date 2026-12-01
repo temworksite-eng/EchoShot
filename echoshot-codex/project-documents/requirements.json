@@ -1,0 +1,387 @@
+{
+  "document_title": "EchoShot requirements for Codex continuation",
+  "prepared_on": "2026-11-28",
+  "source_status": "SRS Initial Draft; implementation decisions and later user directions are distinguished from original approval.",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "name": "Customer booking submission",
+      "priority": "High",
+      "source_pages": [
+        11,
+        12,
+        19,
+        20
+      ],
+      "actors": [
+        "customer"
+      ],
+      "required_behavior": "Validate contact and event details and persist a valid booking with Pending status before displaying success.",
+      "acceptance_criteria": [
+        "A complete valid submission creates exactly one corresponding persistent booking with a unique identifier and Pending status.",
+        "Missing or invalid name, contact number, event type/date/start/end, venue, duration, or package/custom request produces field-specific feedback and no successful booking.",
+        "End follows start unless an explicit date-crossing policy is supported; duration agrees with the selected schedule.",
+        "Applicable schedule checks run server-side before saving; client validation alone is insufficient.",
+        "Storage failures do not display a successful-submission message or booking confirmation."
+      ],
+      "unresolved": [
+        "Accepted phone-number format",
+        "Date-crossing and duration rules",
+        "Detailed conflict policy"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "FR-002",
+      "name": "Service and package information",
+      "priority": "Medium",
+      "source_pages": [
+        11,
+        12,
+        19,
+        20
+      ],
+      "actors": [
+        "public visitor",
+        "customer",
+        "owner as content approver"
+      ],
+      "required_behavior": "Show owner-supplied or owner-approved service descriptions, prices, package information and available images before booking.",
+      "acceptance_criteria": [
+        "Visitors can read service/package information before submitting a booking.",
+        "Displayed package descriptions, prices and images can be traced to approved business content.",
+        "Unknown package information is not presented as confirmed; absent images receive an honest fallback without broken-image success states.",
+        "The interface supports both a defined package and a custom-service request where the selected service is not a predefined package."
+      ],
+      "unresolved": [
+        "Final package names, inclusions and event prices",
+        "Approved imagery and publication rights",
+        "Final business contact details"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "FR-003",
+      "name": "Availability and conflict management",
+      "priority": "High",
+      "source_pages": [
+        11,
+        13,
+        19,
+        20,
+        21
+      ],
+      "actors": [
+        "owner",
+        "customer"
+      ],
+      "required_behavior": "Persist owner-created unavailable periods and compare booking intervals with unavailable periods and applicable existing bookings.",
+      "acceptance_criteria": [
+        "The authorized owner can create, update and remove unavailable periods; changed periods remain correct after reload.",
+        "Invalid periods with end at or before start are rejected.",
+        "Tests cover overlap and non-overlap with an existing booking and with an owner-defined unavailable period.",
+        "The backend prevents conflicting submissions according to the documented policy, including direct requests that bypass the user interface.",
+        "When availability cannot be checked, the interface reports that state and does not assert that the period is available or confirmed."
+      ],
+      "unresolved": [
+        "Blocking booking statuses",
+        "Overlap boundaries and simultaneous-booking capacity",
+        "Setup, teardown and travel buffers",
+        "Date-crossing treatment"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "FR-004",
+      "name": "Owner dashboard and booking records",
+      "priority": "High",
+      "source_pages": [
+        11,
+        13,
+        17,
+        20
+      ],
+      "actors": [
+        "owner",
+        "staff for later authorized booking-management extension"
+      ],
+      "required_behavior": "Provide protected access to current and historical bookings, record details, search and filtering.",
+      "acceptance_criteria": [
+        "An authenticated authorized manager can find current and previous reservations and inspect their saved details.",
+        "Search/filter controls match the supported date, customer, venue and status criteria; empty results show a clear empty state.",
+        "Unauthenticated visitors and ordinary customers cannot access management pages or actions through direct requests.",
+        "Management results show only records the authenticated role is allowed to access; role restrictions are enforced server-side.",
+        "Historical records remain available and are not erased when status changes."
+      ],
+      "unresolved": [
+        "Any further delegation beyond the later staff/admin arrangement",
+        "Approved retention policy"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "FR-005",
+      "name": "Booking decisions and status management",
+      "priority": "High",
+      "source_pages": [
+        11,
+        14,
+        20,
+        21,
+        24
+      ],
+      "actors": [
+        "owner",
+        "staff for later authorized booking-management extension"
+      ],
+      "required_behavior": "Validate permitted booking transitions and persist the resulting status without corrupting other booking information.",
+      "acceptance_criteria": [
+        "Supported business status labels are Pending, Approved/Confirmed, Rejected, Cancelled and Completed; any internal mapping is documented.",
+        "Each permitted transition is enforced by the backend and is reflected after the record is reloaded.",
+        "An invalid transition is rejected while preserving the previous status and unrelated fields.",
+        "A failed save does not claim success or display an unsaved new status as final.",
+        "Authorization is checked for each status-changing request, not just when rendering the dashboard."
+      ],
+      "unresolved": [
+        "Owner-approved transition table",
+        "When cancellation or completion is permitted",
+        "Who reviews and accepts customer requests"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "FR-006",
+      "name": "Customer status and change/cancellation requests",
+      "priority": "Medium",
+      "source_pages": [
+        11,
+        14,
+        17,
+        19,
+        20,
+        22,
+        24
+      ],
+      "actors": [
+        "customer",
+        "owner as request reviewer"
+      ],
+      "required_behavior": "Verify access to the customer's own booking, display its current status and persist change or cancellation requests linked to that booking.",
+      "acceptance_criteria": [
+        "A verified customer can retrieve their own booking status and permitted details.",
+        "Another customer and an unverified visitor cannot retrieve protected details or create requests for that booking.",
+        "A valid cancellation/change submission creates a persistent request with request type, details, time, status and the correct booking relationship.",
+        "Submitting a request does not directly modify or cancel the booking unless a separately approved workflow allows it.",
+        "Request-save failures and invalid requests show useful feedback without falsely indicating that the request was saved."
+      ],
+      "unresolved": [
+        "Final customer-access method in the SRS baseline; later chats selected account-based My Bookings",
+        "Owner-approved request review and resolution workflow",
+        "Optional notification channels"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "NFR-001",
+      "name": "Protected management access",
+      "priority": "Required quality gate; no High/Medium rating is assigned in SRS",
+      "source_pages": [
+        15
+      ],
+      "actors": [
+        "owner",
+        "authorized staff/admin under later user direction"
+      ],
+      "required_behavior": "Block every tested unauthorized attempt to access protected management pages and actions.",
+      "acceptance_criteria": [
+        "Direct unauthenticated dashboard/action requests are rejected.",
+        "Ordinary customers cannot perform manager actions by changing an identifier, hidden field, URL or request body.",
+        "Staff cannot use admin-only user-management operations.",
+        "Role and resource ownership are verified on the server for every protected action."
+      ],
+      "unresolved": [
+        "Any changes to the later authorized role boundary"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "NFR-002",
+      "name": "Customer information privacy",
+      "priority": "Required quality gate; no High/Medium rating is assigned in SRS",
+      "source_pages": [
+        15,
+        16
+      ],
+      "actors": [
+        "all roles"
+      ],
+      "required_behavior": "Expose customer contact information and private booking data only through authorized functions and access.",
+      "acceptance_criteria": [
+        "Public responses do not expose private booking/customer records.",
+        "Customer A cannot read, modify or submit a request for Customer B's booking.",
+        "Availability output contains only the information needed to communicate availability, not customer contact or booking notes.",
+        "All defined unauthorized access-control test cases are blocked."
+      ],
+      "unresolved": [
+        "Final customer-verification design",
+        "Retention and deletion policy"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "NFR-003",
+      "name": "Responsive and usable interface",
+      "priority": "Required quality gate; no High/Medium rating is assigned in SRS",
+      "source_pages": [
+        15,
+        16,
+        22,
+        24
+      ],
+      "actors": [
+        "customer",
+        "owner",
+        "staff/admin where retained"
+      ],
+      "required_behavior": "Keep navigation, forms, booking information and controls readable and usable without unintended horizontal overflow at the documented test sizes.",
+      "acceptance_criteria": [
+        "Record the actual desktop and mobile viewport sizes used for tests.",
+        "Customer and management pages retain all necessary fields, labels, information and controls at every test size.",
+        "No unintended horizontal page overflow occurs.",
+        "Any discovered layout defect is corrected and retested; results are recorded honestly."
+      ],
+      "unresolved": [
+        "Formal team-approved target viewport sizes"
+      ],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    },
+    {
+      "id": "NFR-004",
+      "name": "Booking data integrity",
+      "priority": "Required quality gate; no High/Medium rating is assigned in SRS",
+      "source_pages": [
+        15,
+        16,
+        20
+      ],
+      "actors": [
+        "customer",
+        "manager"
+      ],
+      "required_behavior": "Preserve saved booking information and valid status updates across save/retrieve operations.",
+      "acceptance_criteria": [
+        "Create, save and reload a booking; all expected details match.",
+        "Update a permitted field or status, reload and compare the result with the expected record.",
+        "Unrelated booking fields and historical records remain unchanged.",
+        "A failed or invalid update preserves the prior valid state."
+      ],
+      "unresolved": [],
+      "source_file": "originals/CSC_106_Formal_SRS_Template_EchoShot.pdf",
+      "verification_status": "Acceptance criteria extracted; this document review does not claim application tests passed."
+    }
+  ],
+  "later_user_directions": [
+    {
+      "date": "2026-11-06",
+      "decision": "Retain customer/staff/admin roles; customers use My Bookings; staff manage bookings; administrators alone manage roles.",
+      "source": "Recovered conversation and shipped User Management update; not an edit to the original SRS."
+    },
+    {
+      "date": "2026-11-28",
+      "decision": "Prepare Codex continuation materials and redesign the website appearance and, where needed, workflow according to project documents.",
+      "source": "Current user request."
+    }
+  ],
+  "excluded_baseline": [
+    "Online payments/payment gateways",
+    "Automatic contracts",
+    "Advanced financial reporting",
+    "Multiple branches",
+    "Direct social-media integration",
+    "Automatic external email/SMS/Messenger notifications unless separately approved and feasible",
+    "Dedicated mobile app",
+    "Photobooth hardware control"
+  ],
+  "content_caution": "The questionnaire's 99-peso starting price describes a photo/print service and must not be turned into an event-package price or duration promise without business confirmation.",
+  "implementation_decisions": [
+    {
+      "id": "ID-001",
+      "decision": "Preserve Pending and Confirmed as blocking statuses in the implementation.",
+      "affects": [
+        "FR-001",
+        "FR-003",
+        "FR-005"
+      ],
+      "status": "Configurable provisional default; owner-approved conflict policy not recovered."
+    },
+    {
+      "id": "ID-002",
+      "decision": "Preserve the current 09:00-22:00 booking window and 1-5 hour duration range as configurable provisional defaults.",
+      "affects": [
+        "FR-001",
+        "FR-003"
+      ],
+      "status": "Existing implementation limits, not confirmed business rules; multi-day/overnight policy remains unresolved."
+    },
+    {
+      "id": "ID-003",
+      "decision": "Use a zero setup/teardown buffer until a different policy is approved.",
+      "affects": [
+        "FR-003"
+      ],
+      "status": "Explicit provisional default, not proof that the business needs no buffer."
+    },
+    {
+      "id": "ID-004",
+      "decision": "Persist customer cancellation/change requests for manager review without automatically modifying the booking.",
+      "affects": [
+        "FR-005",
+        "FR-006",
+        "NFR-004"
+      ],
+      "status": "Selected implementation behavior that respects the SRS request/mutation distinction; final business review rules still need confirmation."
+    },
+    {
+      "id": "ID-005",
+      "decision": "Administrators control unavailable periods and user roles; staff can review/manage bookings.",
+      "affects": [
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ],
+      "status": "Role boundary selected for redesign using the original owner-control baseline and later authorized staff/admin model."
+    },
+    {
+      "id": "ID-006",
+      "decision": "Publish only custom requests until the owner approves the catalogue; remove invented event prices and promises while retaining draft package identifiers for backward compatibility.",
+      "affects": [
+        "FR-001",
+        "FR-002",
+        "NFR-004"
+      ],
+      "status": "Interim content strategy. FR-002 package-publication acceptance remains dependent on approved owner content."
+    },
+    {
+      "id": "ID-007",
+      "decision": "Use local email/password accounts by default with optional OAuth only when configured, so development does not require provider keys.",
+      "affects": [
+        "FR-004",
+        "FR-006",
+        "NFR-001",
+        "NFR-002"
+      ],
+      "status": "Authentication implementation choice, not an original SRS technology requirement; still requires access-control and authentication tests."
+    }
+  ]
+}

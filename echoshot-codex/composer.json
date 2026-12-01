@@ -1,0 +1,11 @@
+{
+    "name": "echoshot/booking",
+    "description": "EchoShot booking application and Web Push delivery worker",
+    "require": {
+        "php": ">=8.2",
+        "minishlink/web-push": "^10.0"
+    },
+    "config": {
+        "platform": {"php": "8.2.0"}
+    }
+}
