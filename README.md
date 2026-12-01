@@ -1,59 +1,40 @@
-EchoShot Booking System
+# Contributing to EchoShot
 
-Project Overview
+## Branching
 
-EchoShot is a web-based booking system designed for a mobile photobooth business. It aims to make the booking process more organized by allowing customers to view services, submit booking requests, and check their booking status. The system also provides an owner dashboard for managing bookings, schedules, and customer requests.
+Team members should create a separate branch for each feature, bug fix, or documentation change instead of directly editing the main branch.
 
-The system helps reduce the difficulties of managing bookings through Facebook conversations and manually recorded information.
+Branch naming conventions:
 
-Features
+- `feature/short-description`
+- `fix/short-description`
+- `docs/short-description`
 
-View photobooth services and packages
+## Commit Messages
 
-View service descriptions, prices, and photos
+Commit messages should be short, descriptive, and explain the changes made.
 
-Submit booking requests
+Examples:
 
-Request customized services
+- Add customer booking form
+- Fix booking schedule validation
+- Update booking documentation
+- Improve owner dashboard layout
 
-Check booking status
+## Pull Requests
 
-Manage booking requests through an owner dashboard
+1. Create a branch for the assigned task.
+2. Make the necessary changes.
+3. Test the changes before pushing.
+4. Push the branch to GitHub.
+5. Open a pull request for review.
+6. Address reviewer comments.
+7. Merge after approval.
 
-Approve or reject booking requests
+## Code Review
 
-Update booking statuses
+Changes should be checked for requirement alignment, coding standards, architecture, error handling, security, and documentation.
 
-Check schedule conflicts
+## Team Collaboration
 
-View and search booking records
-
-Request booking changes or cancellations
-
-System Architecture
-
-EchoShot follows a Layered Modular Monolith Architecture.
-
-The system is organized into:
-
-Presentation Layer
-
-Business Logic Layer
-
-Data Access Layer
-
-This architecture separates the user interface, system operations, and database access to make the application easier to manage and maintain.
-
-Users
-
-Customer
-
-Owner/Admin
-
-Project Documentation
-
-Project documentation includes the Software Requirements Specification, Use-Case Diagram, UML Class Diagram, High-Level Design, Architecture Decision Record, and Design Quality Audit.
-
-Project Status
-
-EchoShot is a developing project. Features and documentation may be updated as the system progresses through development and testing.
+Members should communicate about changes that affect other modules. Avoid modifying another member's work without coordination. Keep the project organized and make sure changes are understandable by the team.
